@@ -176,12 +176,29 @@ details{margin-top:var(--s4);border-top:1px solid var(--line);padding-top:var(--
 .stc{display:flex;flex-wrap:wrap;gap:6px}.stc button{border-radius:999px;border-width:1px;font-weight:600;padding:0 14px}
 .shact{display:flex;flex-wrap:wrap;gap:var(--s1);align-items:center}
 @media(max-width:760px){.shgrid{grid-template-columns:minmax(0,1fr)}.prev canvas{max-height:460px}}
+.gwrap{display:grid;gap:var(--s4)}#vGr>section{padding-top:var(--s4)}
+.ghead{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:end;justify-content:space-between}
+.gnew{display:flex;gap:8px;flex-wrap:wrap}.gnew input{width:220px}
+.gchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:calc(-1*var(--s2))}.gchips button{border-radius:999px;border-width:1px;font-weight:600}.gchips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.board{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:clamp(18px,3vw,36px);display:grid;gap:var(--s3)}
+.bhead{display:flex;flex-wrap:wrap;gap:var(--s2);justify-content:space-between;align-items:center}.bhead h2{margin:0}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2);align-items:end;max-width:640px;width:100%;margin:0 auto}
+.pod{display:grid;gap:6px;text-align:center}.pod .blk{border-radius:16px 16px 4px 4px;background:var(--tint2);display:grid;place-items:center;font-family:var(--hf);font-weight:900;font-size:44px;color:var(--ink)}
+.pod.r1 .blk{height:160px;background:var(--or);color:#17131c}.pod.r2 .blk{height:116px}.pod.r3 .blk{height:84px;background:var(--tint)}
+.pod .nm{font-weight:800;overflow-wrap:anywhere;line-height:1.2}.pod .v{font-family:var(--hf);font-weight:900;font-size:clamp(22px,3vw,30px);line-height:1}
+.lb{list-style:none;margin:0;padding:0}.lb li{display:grid;grid-template-columns:2.4em minmax(0,1fr) auto auto;gap:var(--s2);align-items:center;padding:12px 10px;border-top:1px solid var(--line)}
+.lb .rk{font-family:var(--hf);font-weight:900;font-size:24px}.lb .bar{height:8px;border-radius:999px;background:var(--tint);margin-top:6px;overflow:hidden}.lb .bar i{display:block;height:100%;border-radius:inherit;background:var(--or)}
+.lb .val{font-weight:800;white-space:nowrap}.lb li.me{background:var(--tint);border-radius:12px;border-top-color:transparent}.lb button{min-width:44px;border-width:1px;padding:0 10px}
+.gcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)}
+.gcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:var(--s3);display:grid;gap:var(--s2);align-content:start}.gcard h3{margin:0;font-size:17px}.gcard textarea{min-height:110px;font-family:inherit;font-size:15px}.gcard .pri{justify-self:start}
+.gempty{border:1.5px dashed color-mix(in srgb,var(--ink) 25%,transparent);border-radius:24px;padding:clamp(20px,4vw,40px);display:grid;gap:var(--s2)}.gempty ol{margin:0;padding-left:1.2em;display:grid;gap:6px}
+@media(max-width:760px){.gcards{grid-template-columns:minmax(0,1fr)}.pod .blk{font-size:32px}.pod.r1 .blk{height:120px}.pod.r2 .blk{height:88px}.pod.r3 .blk{height:64px}.lb li{grid-template-columns:2em minmax(0,1fr) auto auto;gap:10px}}
 [hidden]{display:none!important}
 @media(max-width:860px){form.add{grid-template-columns:repeat(2,minmax(0,1fr))}.lower{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.top{grid-template-columns:minmax(0,1fr)}.presets{grid-template-columns:repeat(2,minmax(0,1fr))}.ring{display:none}}
 </style></head><body>
 <header class="band" style="padding-block:16px"><div class="wrap"><h1 class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2 L5 13.5 H11 L9.5 22 L19 9.5 H13 Z" fill="var(--or)"/></svg>Caffeine Wrapped</h1>
-<div class="hr"><div class="mode" role="group" aria-label="Appearance"><button type="button" data-m="light" aria-pressed="false">Light</button><button type="button" data-m="dark" aria-pressed="false">Dark</button></div><nav><a href="#log" id="tLog">Log</a><a href="#wrapped" id="tWr">Wrapped</a></nav></div></div></header>
+<div class="hr"><div class="mode" role="group" aria-label="Appearance"><button type="button" data-m="light" aria-pressed="false">Light</button><button type="button" data-m="dark" aria-pressed="false">Dark</button></div><nav><a href="#log" id="tLog">Log</a><a href="#wrapped" id="tWr">Wrapped</a><a href="#groups" id="tGr">Groups</a></nav></div></div></header>
 <div class="banner" id="demoBar" hidden><div class="wrap"><span>You're looking at sample data. Log your first drink and it clears, leaving only yours.</span><button id="clearDemo">Start empty</button></div></div>
 
 <main id="vLog">
@@ -241,6 +258,22 @@ details{margin-top:var(--s4);border-top:1px solid var(--line);padding-top:var(--
  <div class="wctl"><div><h2 style="margin:0">Your Wrapped</h2><div class="note">Swipe, use the arrows, or press ← →.</div></div>
   <label>Period<select id="per"></select></label></div>
  <div id="wrapOut"></div>
+</div></section></main>
+<main id="vGr" hidden><section class="band"><div class="wrap gwrap">
+ <div class="ghead"><div><h2 style="margin:0">Friend groups</h2><p class="note" style="margin:4px 0 0">Swap stats codes in your group chat and see who drank the most.</p></div>
+  <form id="gNewF" class="gnew"><input id="gNew" maxlength="30" placeholder="New group name" aria-label="New group name"><button class="pri">+ New group</button></form></div>
+ <div class="gchips" id="gList"></div>
+ <div id="gBoard"></div>
+ <div class="gcards">
+  <div class="gcard"><h3>1. Share your stats code</h3>
+   <label>Your nickname<input id="gNick" maxlength="24" placeholder="What friends call you"></label>
+   <button type="button" class="pri" id="gCopy">Copy my stats code</button>
+   <p class="note" id="gMsg" style="margin:0">Paste it in your group chat. It shares your nickname plus this month's and this year's totals and top drink. Not your individual drinks.</p></div>
+  <div class="gcard"><h3>2. Add your friends' codes</h3>
+   <label>Paste their codes, or the whole group chat<textarea id="gPaste" placeholder="CW1:…  Every code in what you paste gets picked up."></textarea></label>
+   <button type="button" class="pri" id="gAdd">Add to group</button>
+   <p class="note" id="gAddMsg" style="margin:0">When a friend sends a newer code, paste it again and their stats update.</p></div>
+ </div>
 </div></section></main>
 <div id="toast" role="status"><span id="toastT"></span><button id="toastU">Undo</button></div>
 
@@ -304,7 +337,7 @@ let fChain=Promise.resolve();
 const LSM=LS+"-mode";let mode="";try{mode=localStorage.getItem(LSM)||""}catch(e){}
 function applyMode(){const r=document.documentElement;if(mode==="light"||mode==="dark")r.dataset.mode=mode;else delete r.dataset.mode;
  const t=r.dataset.theme,eff=mode||(t==="dark"||t==="light"?t:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.querySelectorAll(".mode button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===eff))}
-function saveFlavors(){try{localStorage.setItem(LSF,JSON.stringify(customF));localStorage.setItem(LSD,JSON.stringify(customD));if(mode)localStorage.setItem(LSM,mode)}catch(e){}if(!db||!uid)return;const doc={flavors:customF,drinks:customD};if(mode)doc.mode=mode;fChain=fChain.then(()=>db.collection("data/users/"+uid).doc("prefs").set(doc)).catch(e=>{if(e&&e.code==="invalid_argument")goDeviceOnly()})}
+function saveFlavors(){try{localStorage.setItem(LSF,JSON.stringify(customF));localStorage.setItem(LSD,JSON.stringify(customD));if(mode)localStorage.setItem(LSM,mode)}catch(e){}if(!db||!uid)return;const doc={flavors:customF,drinks:customD};if(typeof socReady!=="undefined"&&socReady)doc.social=soc;if(mode)doc.mode=mode;fChain=fChain.then(()=>db.collection("data/users/"+uid).doc("prefs").set(doc)).catch(e=>{if(e&&e.code==="invalid_argument")goDeviceOnly()})}
 document.querySelector(".mode").onclick=ev=>{const b=ev.target.closest("button");if(!b||b.dataset.m===mode)return;mode=b.dataset.m;applyMode();saveFlavors()};
 new MutationObserver(()=>{if(!mode)applyMode()}).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
 applyMode();
@@ -381,7 +414,7 @@ function stats(list){const s={n:list.length,mg:0,p:0,oz:0,by:{},day:{},hr:Array(
  let best=0,run=0,prev=null,bs=null,cs=null;for(const d of days){const nx=prev&&(()=>{const x=parseDay(prev);x.setDate(x.getDate()+1);return stamp(x).slice(0,10)})();run=nx===d?run+1:1;if(run===1)cs=d;if(run>best){best=run;bs=cs}prev=d}
  s.streak=best;s.streakStart=bs;s.peakHr=s.hr.indexOf(Math.max(...s.hr));return s}
 
-function render(){$("#demoBar").hidden=!demo;renderToday();renderLog();renderNames();if(!$("#vWr").hidden)renderWrapped()}
+function render(){$("#demoBar").hidden=!demo;renderToday();renderLog();renderNames();if(!$("#vWr").hidden)renderWrapped();if(!$("#vGr").hidden)renderGroups()}
 function renderToday(){const t=stamp(new Date()).slice(0,10);const l=entries.filter(e=>e.t.startsWith(t));const mg=l.reduce((a,e)=>a+e.mg,0);
  $("#todayMg").textContent=num(mg);const h=Math.min(mg/400,1)*186;const f=$("#fill");f.setAttribute("y",202-h);f.setAttribute("height",h);f.setAttribute("fill",mg>=400?"#d62a10":"var(--or)");
  $("#todaySub").textContent=l.length?`${l.length} drink${l.length>1?"s":""} · ${mg>=400?"over the 400 mg line":num(400-mg)+" mg to the 400 mg line"}`:"Nothing yet today."}
@@ -509,7 +542,61 @@ $("#bkImp").onclick=()=>{let arr;try{arr=JSON.parse($("#bkT").value)}catch(e){$(
 let clrArm=0;$("#bkClr").onclick=()=>{if(Date.now()-clrArm>4000){clrArm=Date.now();$("#bkClr").textContent="Tap again to delete all";return}
  const months=entries.map(e=>e.t.slice(0,7));leaveDemo();entries=[];persist(months);$("#bkClr").textContent="Delete everything";$("#bkMsg").textContent="Everything deleted.";render()};
 
-function route(){const w=location.hash==="#wrapped";$("#vWr").hidden=!w;$("#vLog").hidden=w;$("#tWr").toggleAttribute("aria-current",w);$("#tLog").toggleAttribute("aria-current",!w);if(w)renderWrapped()}
+/* ---------- friend groups (stats codes) ---------- */
+const LSS=LS+"-social",APP_URL="https://claude.ai/artifact/TRy4iBhzS53vUxLqKShpdo";
+const rid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
+const cnum=v=>{v=+v;return isFinite(v)&&v>0?Math.min(v,1e7):0};
+const cleanPer=(o,re)=>o&&typeof o==="object"&&re.test(String(o.k))?{k:String(o.k),n:cnum(o.n),mg:cnum(o.mg),p:cnum(o.p),st:cnum(o.st),wd:cnum(o.wd),d:cnum(o.d),t:String(o.t||"").slice(0,40)}:null;
+const cleanP=o=>o&&typeof o==="object"&&typeof o.id==="string"&&/^[a-z0-9]{6,24}$/.test(o.id)?{id:o.id,nm:String(o.nm||"Friend").trim().slice(0,24)||"Friend",at:Math.min(Math.max(+o.at||0,0),Date.now()+864e5),m:cleanPer(o.m,/^\d{4}-\d\d$/),y:cleanPer(o.y,/^\d{4}$/)}:null;
+function cleanSoc(o){o=o&&typeof o==="object"?o:{};const out={pid:typeof o.pid==="string"&&/^[a-z0-9]{6,24}$/.test(o.pid)?o.pid:rid(),nick:String(o.nick||"").slice(0,24),active:String(o.active||""),groups:[]};
+ for(const g of(Array.isArray(o.groups)?o.groups:[]).slice(0,20)){if(!g||typeof g!=="object")continue;const mem={};for(const v of Object.values(g.mem||{}).slice(0,50)){const c=cleanP(v);if(c&&c.id!==out.pid)mem[c.id]=c}out.groups.push({id:/^[a-z0-9]{4,24}$/.test(String(g.id))?String(g.id):rid(),name:String(g.name||"Group").slice(0,30)||"Group",mem})}
+ return out}
+var socReady=true;let soc;try{soc=cleanSoc(JSON.parse(localStorage.getItem(LSS)||"{}"))}catch(e){soc=cleanSoc({})}
+function saveSoc(){try{localStorage.setItem(LSS,JSON.stringify(soc))}catch(e){}saveFlavors()}
+const b64e=str=>{const b=new TextEncoder().encode(str);let x="";for(const c of b)x+=String.fromCharCode(c);return btoa(x).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")};
+const b64d=str=>{const x=atob(str.replace(/-/g,"+").replace(/_/g,"/"));return new TextDecoder().decode(Uint8Array.from(x,c=>c.charCodeAt(0)))};
+function perOf(key){const list=(demo?[]:entries).filter(e=>e.t.startsWith(key));const s=stats(list);return{k:key,n:s.n,mg:s.mg,p:Math.round(s.p*100)/100,st:s.streak,wd:s.peakDay?s.day[s.peakDay]:0,d:s.days,t:s.top[0]?s.top[0].n:""}}
+const myPayload=()=>({id:soc.pid,nm:soc.nick||"Me",at:Date.now(),m:perOf(todayStr().slice(0,7)),y:perOf(todayStr().slice(0,4))});
+const METRICS=[["mg","Caffeine",v=>num(v)+" mg"],["n","Drinks",v=>num(v)],["p","Spent",v=>money(v)],["st","Longest streak",v=>v+(v===1?" day":" days")],["wd","Most wired day",v=>num(v)+" mg"],["d","Drinking days",v=>num(v)]];
+let gPer="m",gMet="mg",gDelArm=0;
+function activeGroup(){let g=soc.groups.find(x=>x.id===soc.active);if(!g&&soc.groups.length){g=soc.groups[0];soc.active=g.id}return g}
+function renderGroups(){$("#gNick").value=document.activeElement===$("#gNick")?$("#gNick").value:soc.nick;const g=activeGroup();
+ $("#gList").innerHTML=soc.groups.map(x=>`<button type="button" data-g="${esc(x.id)}" aria-pressed="${x===g}">${esc(x.name)} <span class="note">· ${Object.keys(x.mem).length+1}</span></button>`).join("");
+ $("#gAdd").textContent=g?"Add to "+g.name:"Add to a new group";
+ const B=$("#gBoard");
+ if(!g){B.innerHTML=`<div class="gempty"><h2 style="margin:0">Start a leaderboard with your friends</h2><ol><li>Make a group above, like “Roommates” or “Gym crew”.</li><li>Copy your stats code below and send it to the group chat. Send them the page link too: <b>${esc(APP_URL)}</b></li><li>Paste your friends' codes into “Add your friends' codes”. The leaderboard builds itself.</li></ol><p class="note" style="margin:0">Nothing is uploaded: the codes travel through your chat, and each person's group lives on their own page.</p></div>`;return}
+ const cur=gPer==="m"?todayStr().slice(0,7):todayStr().slice(0,4),me=myPayload(),M=METRICS.find(x=>x[0]===gMet);
+ const rows=[{...me,me:true},...Object.values(g.mem)].map(x=>({x,per:x[gPer]})).filter(o=>o.per&&o.per.k===cur);
+ const stale=Object.values(g.mem).filter(x=>!x[gPer]||x[gPer].k!==cur);
+ rows.sort((a,b)=>b.per[gMet]-a.per[gMet]||b.per.mg-a.per.mg);const max=Math.max(1,...rows.map(o=>o.per[gMet]));
+ const nm=o=>o.x.me?(soc.nick?esc(soc.nick)+" (you)":"You"):esc(o.x.nm);
+ const perName2=gPer==="m"?MN[+cur.slice(5,7)-1]+" "+cur.slice(0,4):cur;
+ const pod=rows.slice(0,3),order=[1,0,2].filter(i=>pod[i]);
+ B.innerHTML=`<div class="board"><div class="bhead"><h2>${esc(g.name)}</h2><div class="seg">${[["m","This month"],["y","This year"]].map(([v,l])=>`<button type="button" data-per="${v}" aria-pressed="${gPer===v}">${l}</button>`).join("")}</div></div>
+  <div class="seg" role="group" aria-label="Rank by">${METRICS.map(([v,l])=>`<button type="button" data-met="${v}" aria-pressed="${gMet===v}">${l}</button>`).join("")}</div>
+  ${rows.length>1?`<div class="podium">${order.map(i=>{const o=pod[i];return`<div class="pod r${i+1}"><div class="nm">${nm(o)}</div><div class="v">${M[2](o.per[gMet])}</div><div class="blk">${i+1}</div></div>`}).join("")}</div>`:`<p class="note" style="margin:0">It's just you so far. Add a friend's code below to start the race.</p>`}
+  <ol class="lb">${rows.map((o,i)=>`<li class="${o.x.me?"me":""}"><span class="rk">${i+1}</span><div><b>${nm(o)}</b><div class="note">${o.per.t?"Top drink: "+esc(o.per.t)+" · ":""}${o.x.me?"live":"code from "+esc(new Date(o.x.at).toLocaleDateString(undefined,{month:"short",day:"numeric"}))}</div><div class="bar"><i style="width:${Math.max(2,o.per[gMet]/max*100)}%"></i></div></div><span class="val">${M[2](o.per[gMet])}</span>${o.x.me?"<span></span>":`<button type="button" data-rm="${esc(o.x.id)}" aria-label="Remove ${esc(o.x.nm)}">✕</button>`}</li>`).join("")}</ol>
+  ${stale.length?`<p class="note" style="margin:0">Waiting for a ${perName2} code from: ${stale.map(x=>esc(x.nm)).join(", ")}.</p>`:""}
+  <div><button type="button" id="gDel">Delete this group</button></div></div>`}
+$("#gNewF").onsubmit=ev=>{ev.preventDefault();const n=$("#gNew").value.trim();if(!n)return;const g={id:rid(),name:n.slice(0,30),mem:{}};soc.groups=[...soc.groups,g].slice(-20);soc.active=g.id;$("#gNew").value="";saveSoc();renderGroups()};
+$("#gList").onclick=ev=>{const b=ev.target.closest("button");if(!b)return;soc.active=b.dataset.g;saveSoc();renderGroups()};
+$("#gBoard").onclick=ev=>{const b=ev.target.closest("button");if(!b)return;const g=activeGroup();
+ if(b.dataset.per){gPer=b.dataset.per;return renderGroups()}if(b.dataset.met){gMet=b.dataset.met;return renderGroups()}
+ if(b.dataset.rm&&g){const old=g.mem[b.dataset.rm];if(!old)return;delete g.mem[b.dataset.rm];saveSoc();renderGroups();toast(`Removed ${old.nm}`,()=>{g.mem[old.id]=old;saveSoc();renderGroups()});return}
+ if(b.id==="gDel"&&g){if(Date.now()-gDelArm>4000){gDelArm=Date.now();b.textContent="Tap again to delete "+g.name;return}soc.groups=soc.groups.filter(x=>x!==g);soc.active="";saveSoc();renderGroups()}};
+$("#gNick").addEventListener("change",()=>{soc.nick=$("#gNick").value.trim().slice(0,24);saveSoc();renderGroups()});
+$("#gCopy").onclick=async()=>{const m=$("#gMsg");soc.nick=$("#gNick").value.trim().slice(0,24);if(!soc.nick){m.textContent="Add a nickname first, so friends know it's you.";$("#gNick").focus();return}saveSoc();
+ const me=myPayload(),code="CW1:"+b64e(JSON.stringify(me)),mo=MN[+me.m.k.slice(5,7)-1];
+ const txt=`${soc.nick}'s Caffeine Wrapped: ${num(me.m.mg)} mg from ${me.m.n} drink${me.m.n===1?"":"s"} in ${mo}${me.m.t?", mostly "+me.m.t:""}.\nAdd me to your leaderboard: open ${APP_URL}, go to Groups and paste this code:\n${code}`;
+ try{await navigator.clipboard.writeText(txt);m.textContent="Copied. Paste it into your group chat. Send a fresh code whenever you want your spot updated."}catch(e){$("#gPaste").value=txt;m.textContent="Couldn't copy here. Your code is in the box on the right: select it and copy it yourself."}renderGroups()};
+$("#gAdd").onclick=()=>{const m=$("#gAddMsg"),raw=$("#gPaste").value,codes=raw.match(/CW1:[A-Za-z0-9_-]{16,}/g)||[];if(!codes.length){m.textContent="No stats codes found. They start with CW1:";return}
+ let g=activeGroup();if(!g){g={id:rid(),name:"My group",mem:{}};soc.groups=[g];soc.active=g.id}
+ const added=[],updated=[];let bad=0,self=0;
+ for(const c of codes){let o=null;try{o=cleanP(JSON.parse(b64d(c.slice(4))))}catch(e){}if(!o){bad++;continue}if(o.id===soc.pid){self++;continue}
+  const old=g.mem[o.id];if(old&&old.at>=o.at)continue;if(Object.keys(g.mem).length>=50&&!old){bad++;continue}g.mem[o.id]=o;(old?updated:added).push(o.nm)}
+ saveSoc();$("#gPaste").value="";renderGroups();
+ m.textContent=[added.length?"Added "+added.join(", ")+".":"",updated.length?"Updated "+updated.join(", ")+".":"",!added.length&&!updated.length&&!bad?"Those codes are already up to date.":"",bad?bad+" code"+(bad>1?"s":"")+" couldn't be read.":"",self?"Skipped your own code.":""].filter(Boolean).join(" ")};
+function route(){const h=location.hash,w=h==="#wrapped",g=h==="#groups";$("#vWr").hidden=!w;$("#vGr").hidden=!g;$("#vLog").hidden=w||g;$("#tWr").toggleAttribute("aria-current",w);$("#tGr").toggleAttribute("aria-current",g);$("#tLog").toggleAttribute("aria-current",!w&&!g);if(w)renderWrapped();if(g)renderGroups()}
 addEventListener("hashchange",route);
 addEventListener("resize",()=>{const d=$("#deck");if(d){const i=[...$("#dots").children].findIndex(x=>x.classList.contains("on"));d.scrollLeft=Math.max(0,i)*d.clientWidth}});
 
@@ -520,7 +607,7 @@ renderPresets();renderWhen();resetForm();route();render();
  if(await u.can("data.write")===false)return status(DEV);const id=await u.id();if(!id)return status(DEV);db=d;uid=id;
  status("Connecting to your account…");let first=true;const timer=setTimeout(()=>status("Can't reach your account yet. Your drinks are kept in this browser."),10000);
  unsub=db.collection("data/users/"+uid).onSnapshot(snap=>{if(!db)return;if(snap.metadata.fromCache&&first)return;clearTimeout(timer);
-  {const pd=snap.docs.find(x=>x.id==="prefs");if(pd){const dd=pd.data()||{};if((dd.mode==="light"||dd.mode==="dark")&&dd.mode!==mode){mode=dd.mode;try{localStorage.setItem(LSM,mode)}catch(e){}applyMode()}customF=cleanF(dd.flavors);const nd=cleanD(dd.drinks);const ch=JSON.stringify(nd)!==JSON.stringify(customD);customD=nd;try{localStorage.setItem(LSF,JSON.stringify(customF));localStorage.setItem(LSD,JSON.stringify(customD))}catch(e){}if(ch){renderPresets();renderNames()}}else if(first&&(Object.keys(customF).length||customD.length))saveFlavors()}
+  {const pd=snap.docs.find(x=>x.id==="prefs");if(pd){const dd=pd.data()||{};if(dd.social){const ns=cleanSoc(dd.social);if(JSON.stringify(ns)!==JSON.stringify(soc)){soc=ns;try{localStorage.setItem(LSS,JSON.stringify(soc))}catch(e){}if(!$("#vGr").hidden)renderGroups()}}if((dd.mode==="light"||dd.mode==="dark")&&dd.mode!==mode){mode=dd.mode;try{localStorage.setItem(LSM,mode)}catch(e){}applyMode()}customF=cleanF(dd.flavors);const nd=cleanD(dd.drinks);const ch=JSON.stringify(nd)!==JSON.stringify(customD);customD=nd;try{localStorage.setItem(LSF,JSON.stringify(customF));localStorage.setItem(LSD,JSON.stringify(customD))}catch(e){}if(ch){renderPresets();renderNames()}}else if(first&&(Object.keys(customF).length||customD.length))saveFlavors()}
   const remote=snap.docs.filter(x=>x.id.startsWith("m-")).flatMap(x=>((x.data()||{}).entries||[]).map(clean).filter(Boolean));
   if(remote.length&&!snap.metadata.hasPendingWrites)synced=true;
   if(first){first=false;if(!remote.length){const local=demo?[]:entries;if(local.length)persist(local.map(e=>e.t.slice(0,7)));status(ACC);return}}

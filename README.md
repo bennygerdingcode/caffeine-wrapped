@@ -19,6 +19,7 @@ It's a single self-contained web page: `index.html`. No build step and no depend
   - money spent
   - a comparison with the previous period
 - **Share card.** A Strava-style image of your stats: Orange, Night or see-through sticker, in Story or Post size.
+- **Friend groups and leaderboards.** Make a group, share your stats code in the group chat, and paste your friends' codes to rank everyone by caffeine, drinks, money spent, streak, most wired day or drinking days, for the month or the year. A code holds only your nickname, totals and top drink, never your individual drinks. Nothing is uploaded: codes travel through your chat.
 - Light and Dark mode.
 - Back up and import your log as text.
 
