@@ -8,7 +8,7 @@ It's a single self-contained web page: `index.html`. No build step and no depend
 
 - **Quick add.** One tap logs common drinks, including Red Bull, Monster, Celsius, Bang, Ghost, Reign, Rockstar, C4, Alani Nu, Bum, coffee, cold brew, espresso, tea, Diet Coke and Coke Zero.
 - **Flavor picker** for every drink. You can save your own flavors, and add your own drinks to Quick add.
-- **Today's can.** The gauge fills toward 400 mg, the FDA's suggested daily maximum for healthy adults.
+- **Today's can or cup.** The gauge fills toward 400 mg, the FDA's suggested daily maximum for healthy adults. Switch the picture between an energy can and a coffee cup.
 - **Calendar.** Each day is coloured by how much caffeine you had. Tap a day to see its stats.
 - **Log for any past day,** and edit or delete drinks.
 - **Wrapped.** A swipeable recap for any month or year:
